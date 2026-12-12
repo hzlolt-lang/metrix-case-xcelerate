@@ -1,5 +1,6 @@
 """Кейс metrix: полное решение одним запуском:  python solve.py
 Путь к данным задаётся в одном месте: DATA."""
+import shutil
 from pathlib import Path
 import warnings
 import numpy as np
@@ -58,6 +59,7 @@ def starter_baseline(ctx, pairs):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    shutil.copyfile(Path(__file__).with_name("method.md"), OUT / "method.md")  # описание метода лежит рядом с кодом
     rep = []  # строки отчёта
     ctx = build(DATA)
     d, o, st = ctx["d"], ctx["o"], ctx["st"]
