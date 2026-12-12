@@ -1,4 +1,4 @@
-"""Кейс metrix — полное решение одним запуском:  python solve.py
+"""Кейс metrix: полное решение одним запуском:  python solve.py
 Путь к данным задаётся в одном месте: DATA."""
 from pathlib import Path
 import warnings
@@ -236,9 +236,9 @@ def main():
     dns1 = cur[stale].copy()
     dns1["action"] = "do_not_sell"; dns1["units"] = 0.0
     dns1["reason"] = np.where(dns1["n_ship"] == 1,
-                              "Один завоз " + dns1["days_since_last"].astype(str) + " дн. назад, повторного заказа нет — товар лежит",
+                              "Один завоз " + dns1["days_since_last"].astype(str) + " дн. назад, повторного заказа нет, товар лежит",
                               "Нет заказов " + dns1["days_since_last"].astype(str) + " дн. при обычном ритме раз в "
-                              + gap[stale].fillna(0).round(0).astype(int).astype(str) + " дн. — товар без движения")
+                              + gap[stale].fillna(0).round(0).astype(int).astype(str) + " дн., товар без движения")
 
     # кандидаты на новую постановку
     shipped = set(zip(st["outlet_id"], st["sku_id"]))
@@ -258,7 +258,7 @@ def main():
                      + new["min_pack"].astype(str) + " шт уйдёт за 2 мес. с вероятностью "
                      + (new["p_ok"] * 100).round(0).astype(int).astype(str) + "%")
 
-    # не ставить: «похожие точки продают», а модель говорит — партия не уйдёт
+    # не ставить: «похожие точки продают», а модель говорит, что партия не уйдёт
     naive = np.expm1(pair_features(cand[["outlet_id", "sku_id"]], ctx)["med_type"].fillna(0).values)
     cand["naive"] = naive
     trap = cand[(2 * cand["naive"] >= cand["min_pack"]) & (cand["p_ok"] <= 0.2)].copy()
@@ -266,7 +266,7 @@ def main():
     trap["action"] = "do_not_sell"
     trap["reason"] = ("Точки этого типа берут ~" + trap["naive"].round(0).astype(int).astype(str)
                       + " шт/мес, но здесь ждём ~" + trap["units"].round(1).astype(str)
-                      + " шт/мес — партия не уйдёт за 2 месяца")
+                      + " шт/мес, партия не уйдёт за 2 месяца")
     trap["units"] = 0.0
 
     plan = pd.concat([rows_cur, new, dns1, trap])[["rep_id", "outlet_id", "sku_id", "action", "units", "reason"]]
@@ -299,7 +299,7 @@ def main():
     fa = np.mean([k in later for k in flagged]) if len(flagged) else 0
     fl10 = hs["dsl"] > 70
     fa10 = np.mean([k in later for k in hs[fl10].index])
-    rep.append(f"\n## Проверка «без движения» на истории (срез 31.08, смотрим сен–ноя)\n"
+    rep.append(f"\n## Проверка «без движения» на истории (срез 31.08, смотрим сен-ноя)\n"
                f"Наше правило: помечено {len(flagged)} пар, из них потом снова заказали {fa:.0%}. "
                f"Правило starter «10 недель»: помечено {int(fl10.sum())}, снова заказали {fa10:.0%}.")
 

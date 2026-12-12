@@ -69,7 +69,7 @@ def outlet_table(outlets, ship, st, skus):
 
 
 def matrix(st, outlets, skus):
-    """Матрица log1p(q) по стоящим парам (NaN — товара нет)."""
+    """Матрица log1p(q) по стоящим парам (NaN, если товара нет)."""
     s = st[st["n_ship"] >= 2]
     M = s.pivot(index="outlet_id", columns="sku_id", values="q")
     M = M.reindex(index=outlets["outlet_id"], columns=skus["sku_id"])
@@ -158,7 +158,7 @@ def build(data: Path):
 
 def affinity(ctx):
     """«Сродство» точки к товару: насколько точка продаёт товар выше/ниже типичной точки своего типа,
-    за вычетом общей силы точки. Из него — связи товаров (item-item) и районов."""
+    за вычетом общей силы точки. Из него получаем связи товаров (item-item) и районов."""
     L, o = ctx["L"], ctx["o"]
     med = ctx["seg"]["type"][1].pivot(index="type", columns="sku_id", values="med_type")
     T = o.set_index("outlet_id").loc[L.index, "type"].values
@@ -266,7 +266,7 @@ def masked_ctx(ctx, drop):
 
 def placements(ctx):
     """Настоящие постановки за год: первая отгрузка в месяце 1..9 у точки, которая работала раньше.
-    Ответ — средние отгрузки на 2-й и 3-й месяц, как в val_pairs."""
+    Ответ: средние отгрузки на 2-й и 3-й месяц, как в val_pairs."""
     st = ctx["st"].merge(ctx["o"][["outlet_id", "first_m"]].rename(columns={"first_m": "o_first"}), on="outlet_id")
     pl = st[(st["first_m"] >= 1) & (st["first_m"] <= 9) & (st["o_first"] < st["first_m"])][["outlet_id", "sku_id", "first_m"]]
     mon = ctx["ship"].groupby(["outlet_id", "sku_id", "m"])["units"].sum().rename("u").reset_index()

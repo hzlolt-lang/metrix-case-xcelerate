@@ -3,7 +3,7 @@ const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 const D = JSON.parse(fs.readFileSync(__dirname + "/data.json", "utf8"));
 const SUB = "/home/claude/case/xcelerate-metrix-case/submission/";
-const LINK = "https://drive.google.com/file/d/1i9NMlxyeDZavUf76CMTvFZ9DaT2dSMrP/view";
+const LINK = "https://drive.google.com/file/d/1ELDW0pbIor9P1HoqkuF44eeUA8ivxmGm/view";
 const GH = "github.com/hzlolt-lang/metrix-case-xcelerate";
 
 let F = "Manrope Deck"; const NUMF = "JB Mono Deck";
@@ -33,7 +33,7 @@ const T = (s, text, o) => {
   return s.addText(text, { margin: 0, isTextBox: true, fontFace: isNum ? NUMF : F, valign: "top", ...o });
 };
 let SEC = "Защита";
-const TITLES = ["Титульный слайд: Куда поставить товар"];
+const TITLES = ["Титульный слайд. Куда поставить товар"];
 function slide(dark, n, label, title, sub) {
   TITLES.push(title);
   const s = pres.addSlide({ masterName: dark ? "Dark" : "Light", sectionTitle: SEC });
@@ -73,7 +73,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
 {
   const s = pres.addSlide({ masterName: "Dark", sectionTitle: SEC }); s.dark = true;
   T(s, "Куда поставить\nтовар", { x: M, y: 1.35, w: 6.4, h: 2.0, fontSize: 50, bold: true, color: WHITE, valign: "bottom" });
-  T(s, "Из отгрузок —\nв план для каждого ТП", { x: M, y: 3.5, w: 6.2, h: 1.0, fontSize: 22, bold: true, color: WHITE });
+  T(s, "Из отгрузок\nв план для каждого ТП", { x: M, y: 3.5, w: 6.2, h: 1.0, fontSize: 22, bold: true, color: WHITE });
   T(s, "Сколько продаст товар в новой точке, куда его поставить и куда не возить. Готовый список на месяц для каждого торгового представителя.", { x: M, y: 4.65, w: 5.9, h: 0.8, fontSize: 12.5, color: MUTED_D });
   [["ТП", 0.95], ["АНАЛИТИКУ", 1.6], ["РУКОВОДИТЕЛЮ", 1.95]].reduce((x, [t, w]) => { pill(s, x, 5.65, w, t, DK2, WHITE); return x + w + 0.15; }, M);
   s.addShape(pres.shapes.LINE, { x: M, y: 6.5, w: 5.9, h: 0, line: { color: LIME, width: 1.5 } });
@@ -92,7 +92,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     if (v) T(s, v, { x: x0 + cw - 1.6, y, w: 1.1, h: 0.74, fontSize: 14, bold: true, color: WHITE, align: "right", valign: "middle" });
   });
   T(s, "ОТГРУЗКИ → ПРОГНОЗ → ПЛАН", { x: x0, y: 6.3, w: cw, h: 0.3, fontSize: 11, bold: true, color: LIME, align: "center", charSpacing: 1 });
-  s.addNotes("Здравствуйте, мы команда compassion. Справа — то, что получает торговый представитель: что поставить, сколько штук ждать и куда не возить. Дальше покажем, как мы к этому пришли. (~20 сек)");
+  s.addNotes("Здравствуйте, мы команда compassion. Справа то, что получает торговый представитель: что поставить, сколько штук ждать и куда не возить. Дальше покажем, как мы к этому пришли. (~20 сек)");
 }
 
 // ===== 2. Для кого и что сдали =====
@@ -120,8 +120,8 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     T(s, [{ text: n + "  ", options: { color: c } }, { text: h, options: { color: INK } }], { x: x3 + 0.35, y, w: 3.3, h: 0.32, fontSize: 14, bold: true });
     T(s, t, { x: x3 + 0.35, y: y + 0.34, w: 3.3, h: 0.3, fontSize: 11.5, color: MUTED });
   });
-  note(s, "Ошибка 1,60:", "в среднем прогноз отличается от факта в 1,6 раза, у базового решения — в 2,56. Идеал 1,0 недостижим.");
-  s.addNotes("Наш пользователь — торговый представитель. Ему нужно три ответа: что поставить, сколько продаст и куда не возить. Мы сдаём прогноз, категории точек, план и код. Прогноз ошибается в среднем в 1,6 раза, базовое решение — в 2,56. (~35 сек)");
+  note(s, "Ошибка 1,60:", "в среднем прогноз отличается от факта в 1,6 раза, у базового решения в 2,56. Идеал 1,0 недостижим.");
+  s.addNotes("Наш пользователь: торговый представитель. Ему нужно три ответа: что поставить, сколько продаст и куда не возить. Мы сдаём прогноз, категории точек, план и код. Прогноз ошибается в среднем в 1,6 раза, базовое решение в 2,56. (~35 сек)");
 }
 
 // ===== 3. Ловушки =====
@@ -134,8 +134,8 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   T(s, "575 385", { x: M + 0.35, y: 3.7, w: 3.2, h: 0.7, fontSize: 36, bold: true, color: LIME });
   T(s, "после удаления повторов, 5 694 строки исправлены", { x: M + 0.35, y: 4.4, w: 3.1, h: 0.55, fontSize: 11.5, color: MUTED_D });
   pill(s, M + 0.35, 5.55, 3.05, "Месячный файл не используем", CORAL, WHITE);
-  const cols = [["ИСПРАВИЛИ", CORAL, [["Повторы", "2 854 строки записаны дважды, с тем же номером документа"], ["Неверные штуки", "5 694 строки не сходятся с суммой — пересчитали"], ["Месячный файл", "содержит те же ошибки — считаем по исходным отгрузкам"]]],
-    ["УЧЛИ", BLUE, [["Возвраты", "2 224 строки с минусом — не считаем продажей"], ["Новые точки", "90 точек без даты открытия — возраст по первой отгрузке"], ["Тихие точки", "47 точек перестали заказывать — туда не ставим"]]]];
+  const cols = [["ИСПРАВИЛИ", CORAL, [["Повторы", "2 854 строки записаны дважды, с тем же номером документа"], ["Неверные штуки", "5 694 строки не сходятся с суммой, пересчитали"], ["Месячный файл", "содержит те же ошибки, считаем по исходным отгрузкам"]]],
+    ["УЧЛИ", BLUE, [["Возвраты", "2 224 строки с минусом, не считаем продажей"], ["Новые точки", "90 точек без даты открытия, возраст по первой отгрузке"], ["Тихие точки", "47 точек перестали заказывать, туда не ставим"]]]];
   cols.forEach(([h, c, rows], ci) => {
     const x = 4.6 + ci * 4.1;
     T(s, h, { x, y: 1.9, w: 3.9, h: 0.3, fontSize: 10.5, bold: true, color: c, charSpacing: 1 });
@@ -148,7 +148,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     });
   });
   note(s, "Почему не месячный файл:", "в нём та же сумма штук (24 434 147), что в исходном файле вместе с повторами.");
-  s.addNotes("Сначала разбирались с данными. Нашли повторы — одни и те же документы записаны дважды, строки, где штуки не сходятся с суммой, и возвраты. Месячный файл для быстрого старта уже содержит эти ошибки, поэтому считали всё по исходным отгрузкам. (~35 сек)");
+  s.addNotes("Сначала разбирались с данными. Нашли повторы (одни и те же документы записаны дважды), строки, где штуки не сходятся с суммой, и возвраты. Месячный файл для быстрого старта уже содержит эти ошибки, поэтому считали всё по исходным отгрузкам. (~35 сек)");
 }
 
 // ===== 4. Перекос 2,2 =====
@@ -164,7 +164,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   });
   const x = 7.1;
   [["ПОЧЕМУ", "ТП ставил товар туда, где ждал хороших продаж. Эти точки лучше средних. Если учиться на них, прогноз будет завышен.", CORAL],
-    ["ЧТО МЫ СДЕЛАЛИ", "Учим модель на 2 000 реальных новых постановках. Базовое решение завышает продажи в 1,38 раза, наше — нет.", LIME]].forEach(([h, t, c], i) => {
+    ["ЧТО МЫ СДЕЛАЛИ", "Учим модель на 2 000 реальных новых постановках. Базовое решение завышает продажи в 1,38 раза, а наше нет.", LIME]].forEach(([h, t, c], i) => {
     const y = 1.95 + i * 2.2;
     card(s, x, y, 5.63, 2.0, "ghost");
     T(s, h, { x: x + 0.35, y: y + 0.3, w: 5, h: 0.3, fontSize: 10.5, bold: true, color: c, charSpacing: 1 });
@@ -192,7 +192,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   T(s, [{ text: "ЧЕСТНАЯ ПРОВЕРКА  ", options: { bold: true, color: LIME_D } }, { text: "2 000 пар с известным ответом делим на 5 частей по точкам. Учим на четырёх, проверяем на пятой. Сети считаем отдельно: примеров мало, модель их занижала.", options: { color: INK } }],
     { x: M + 0.35, y: 5.0, w: W - 2 * M - 0.7, h: 1.2, fontSize: 13.5, valign: "middle" });
   note(s, "Почему LightGBM:", "хорошо работает с таблицами и даёт одинаковый результат. CatBoost и другие варианты точнее не стали.");
-  s.addNotes("Решение — шесть шагов: данные, чистка, что мы знаем о паре, модель, проверка и план. Модель LightGBM — это много простых правил «если… то…». Проверяли честно: на точках, которых модель не видела. (~35 сек)");
+  s.addNotes("Решение состоит из шести шагов: данные, чистка, что мы знаем о паре, модель, проверка и план. Модель LightGBM состоит из множества простых правил «если… то…». Проверяли честно: на точках, которых модель не видела. (~35 сек)");
 }
 
 // ===== 6. Результат =====
@@ -209,7 +209,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   });
   const x0 = 5.0;
   card(s, x0, 1.95, 7.73, 4.4, "ghost");
-  T(s, [{ text: "● ", options: { color: LIME } }, { text: "наша модель    ", options: { color: WHITE } }, { text: "● ", options: { color: CORAL } }, { text: "базовое решение    ", options: { color: WHITE } }, { text: "короче полоска — точнее", options: { color: MUTED_D } }], { x: x0 + 0.35, y: 2.15, w: 7, h: 0.3, fontSize: 11 });
+  T(s, [{ text: "● ", options: { color: LIME } }, { text: "наша модель    ", options: { color: WHITE } }, { text: "● ", options: { color: CORAL } }, { text: "базовое решение    ", options: { color: WHITE } }, { text: "чем короче полоска, тем точнее", options: { color: MUTED_D } }], { x: x0 + 0.35, y: 2.15, w: 7, h: 0.3, fontSize: 11 });
   const G = [["Импульс", 1.45, 2.19], ["Корма", 1.88, 3.86], ["Напитки", 1.54, 2.52], ["Снеки", 1.52, 2.36], ["Шоколад", 1.61, 2.19]];
   G.forEach(([n, a, b], i) => {
     const y = 2.65 + i * 0.7, bx = x0 + 1.7, sc = 4.6 / 4;
@@ -220,12 +220,12 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     T(s, ru(b.toFixed(2)), { x: bx + b * sc + 0.1, y: y + 0.26, w: 0.7, h: 0.3, fontSize: 10.5, bold: true, color: CORAL });
   });
   note(s, "Без модели:", "обычные продажи товара в точках этого типа, умножить на силу точки, разделить на 2,2. Это даёт 1,88, модель точнее.");
-  s.addNotes("В среднем ошибаемся в 1,6 раза, базовое решение — в 2,56. Лучше во всех пяти группах, хуже всего с кормами. Для новых точек 1,66. Даже простое правило без модели даёт 1,88. (~40 сек)");
+  s.addNotes("В среднем ошибаемся в 1,6 раза, базовое решение в 2,56. Лучше во всех пяти группах, хуже всего с кормами. Для новых точек 1,66. Даже простое правило без модели даёт 1,88. (~40 сек)");
 }
 
 // ===== 7. Похожие точки =====
 {
-  const s = slide(false, "07", "Проверка идеи кейса", "Похожие товары помогают, магазины — нет");
+  const s = slide(false, "07", "Проверка идеи кейса", "Похожие товары помогают, а магазины нет");
   [["✕", "ПОХОЖИЕ МАГАЗИНЫ", "помогли только для 4 товаров из 40, для 19 стало хуже", CORAL, "dark"], ["✓", "ПОХОЖИЕ ТОВАРЫ", "точка, которая берёт один энергетик, возьмёт и второй. Ошибка 1,65\u00a0→\u00a01,60", TEAL, "light"]].forEach(([ic, h, t, c, k], i) => {
     const x = M + i * 6.12;
     card(s, x, 1.9, 6.0, 1.25, k);
@@ -279,7 +279,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     T(s, t, { x: x2 + 1.4, y, w: 3.8, h: 0.42, fontSize: 12, color: WHITE, valign: "middle" });
   });
   note(s, "Список test_pairs не используем:", "группы посчитаны по прогнозу для всех 120 000 пар, не больше 7 значений на товар.");
-  s.addNotes("Группы строим отдельно для каждого товара: одна точка может быть A по энергетику и F по шоколаду. Чем больше групп, тем точнее: с шестью ошибка 1,55. Сети — отдельная группа. (~30 сек)");
+  s.addNotes("Группы строим отдельно для каждого товара: одна точка может быть A по энергетику и F по шоколаду. Чем больше групп, тем точнее: с шестью ошибка 1,55. Сети считаем отдельной группой. (~30 сек)");
 }
 
 // ===== 9. Сети =====
@@ -287,8 +287,8 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   const s = slide(false, "09", "Сети", "5% точек дают больше половины денег");
   card(s, M, 1.9, 3.91, 4.45, "dark");
   T(s, "56%", { x: M + 0.35, y: 2.1, w: 3.4, h: 1.3, fontSize: 80, bold: true, color: LIME });
-  T(s, "оборота дают сети — всего 5% точек", { x: M + 0.35, y: 3.45, w: 3.3, h: 0.6, fontSize: 14, bold: true, color: WHITE });
-  T(s, "Оборот всех точек — 1,05 млрд ₸ в месяц", { x: M + 0.35, y: 4.3, w: 3.3, h: 0.6, fontSize: 12, color: MUTED_D });
+  T(s, "оборота дают сети, это всего 5% точек", { x: M + 0.35, y: 3.45, w: 3.3, h: 0.6, fontSize: 14, bold: true, color: WHITE });
+  T(s, "Оборот всех точек: 1,05 млрд ₸ в месяц", { x: M + 0.35, y: 4.3, w: 3.3, h: 0.6, fontSize: 12, color: MUTED_D });
   pill(s, M + 0.35, 5.6, 2.5, "283 из 450 постановок", LIME, DK);
   const x2 = M + 4.11;
   card(s, x2, 1.9, 3.91, 4.45);
@@ -302,11 +302,12 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   const x3 = M + 8.22;
   card(s, x3, 1.9, 3.91, 4.45);
   T(s, "СЧИТАЕМ ОТДЕЛЬНО", { x: x3 + 0.35, y: 2.1, w: 3.1, h: 0.3, fontSize: 10, bold: true, color: INK, charSpacing: 1 });
-  T(s, [{ text: "2,29", options: { color: CORAL, strike: "sngStrike" } }, { text: "  →  ", options: { color: MUTED } }, { text: "1,52", options: { color: TEAL } }], { x: x3 + 0.35, y: 2.5, w: 3.1, h: 0.7, fontSize: 30, bold: true });
-  T(s, "Модель занижала сети. Для них берём обычные продажи товара в точках того же типа, умножаем на силу сети и уменьшаем на поправку, посчитанную только по сетям.", { x: x3 + 0.35, y: 3.35, w: 3.05, h: 2.0, fontSize: 11.5, color: MUTED });
-  T(s, "Проверено на 18 парах — это наш главный риск.", { x: x3 + 0.35, y: 5.45, w: 3.05, h: 0.6, fontSize: 11.5, bold: true, color: CORAL });
-  note(s, "Почему в плане много сетей:", "сети берут большими партиями, поэтому выгодные постановки там. Начинать лучше с пробной партии.");
-  s.addNotes("Больше половины денег дают сети, это всего 5% точек. Модель их занижала, поэтому для сетей отдельный простой расчёт: ошибка 1,52 вместо 2,29. Честно: проверено на 18 парах. (~30 сек)");
+  T(s, [{ text: "2,29", options: { color: CORAL, strike: "sngStrike" } }, { text: "  →  ", options: { color: MUTED } }, { text: "1,52", options: { color: TEAL } }], { x: x3 + 0.35, y: 2.4, w: 3.2, h: 0.6, fontSize: 26, bold: true });
+  T(s, "Модель занижала сети, поэтому для них свой простой расчёт.", { x: x3 + 0.35, y: 3.05, w: 3.2, h: 0.5, fontSize: 11, color: MUTED });
+  T(s, "ГЛАВНЫЙ РИСК", { x: x3 + 0.35, y: 3.75, w: 3.2, h: 0.3, fontSize: 10, bold: true, color: CORAL, charSpacing: 1 });
+  T(s, "Расчёт проверен всего на 18 парах из 12 сетей. На такой малой выборке 1,52 могло получиться случайно. А на сети приходится 283 из 450 постановок и 49 из 59 млн ₸ ожидаемой выручки. Если расчёт ошибается, план по сетям завышен.", { x: x3 + 0.35, y: 4.08, w: 3.2, h: 2.1, fontSize: 11, color: INK });
+  note(s, "Как снижаем риск:", "сетям сначала даём пробную партию и через месяц сверяем факт с прогнозом.");
+  s.addNotes("Больше половины денег дают сети, это всего 5% точек. Модель их занижала, поэтому для сетей отдельный простой расчёт: ошибка 1,52 вместо 2,29. Главный риск: это проверено всего на 18 парах, а на сети приходится 49 из 59 млн ₸ плана. Поэтому сетям сначала даём пробную партию. (~35 сек)");
 }
 
 // ===== 10. План =====
@@ -330,13 +331,13 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
   };
   col(M, "ПОСТАВИТЬ", LIME, [["Корм для собак 1 кг", "Сеть O2947", "362 шт · 684 тыс ₸"], ["Корм для кошек премиум", "Сеть O2947", "789 шт · 466 тыс ₸"], ["Корм для собак 1 кг", "Сеть O2664", "190 шт · 359 тыс ₸"]]);
   col(6.76, "НЕ ВОЗИТЬ", CORAL, [["Энергетик 0,25 л", "O0027 · обычно раз в 42 дня", "127 дн. без заказа"], ["Тёмный шоколад", "O0087 · был один завоз", "327 дн. без заказа"]]);
-  note(s, "Как проверили «не возить»:", "из отмеченных нами пар потом снова заказали 16%, у правила «10 недель без заказа» — 26%.");
+  note(s, "Как проверили «не возить»:", "из отмеченных нами пар потом снова заказали 16%, у правила «10 недель без заказа»: 26%.");
   s.addNotes("Вот что видит ТП: что поставить, сколько штук и тенге ждать, и куда не возить, с причиной. Ставим, только если партия уйдёт за 2 месяца с вероятностью от 70%. На известных ответах наш выбор берёт 81% от лучшего возможного. (~45 сек)");
 }
 
 // ===== 11. Ограничения =====
 {
-  const s = slide(false, "11", "Честно о слабых местах", "Одна цифра — вместе с неопределённостью", "Показываем, где решению можно доверять, а где нужна осторожность.");
+  const s = slide(false, "11", "Честно о слабых местах", "Одна цифра и её неопределённость", "Показываем, где решению можно доверять, а где нужна осторожность.");
   [["1,88", "Корма для животных", "Самая неточная группа. Корм берут там, где живут хозяева питомцев, а этих данных нет.", CORAL, "dark"],
     ["18", "пар для проверки сетей", "Правило для сетей проверено на малой выборке, а в плане сетей много.", ORANGE, "light"],
     ["≈ 20", "проверок идей", "Идеи выбирали на тех же 2 000 парах, поэтому на новых данных ошибка может быть чуть выше 1,60.", BLUE, "light"]].forEach(([n, h, t, c, k], i) => {
@@ -346,7 +347,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     T(s, h, { x: x + 0.35, y: 3.85, w: 3.3, h: 0.4, fontSize: 16, bold: true, color: dk ? WHITE : INK });
     T(s, t, { x: x + 0.35, y: 4.4, w: 3.25, h: 1.7, fontSize: 13, color: dk ? MUTED_D : MUTED });
   });
-  note(s, "Остальная ошибка:", "во многом случайна: точки заказывают партиями раз в 1–3 недели. Из 14 идей заметно помогли две.");
+  note(s, "Остальная ошибка:", "во многом случайна: точки заказывают партиями раз в 1-3 недели. Из 14 идей заметно помогли две.");
   s.addNotes("Слабые места называем сами: корма, сети на малой выборке и то, что идеи выбирали на тех же данных. С адресами точек и данными о районе улучшили бы корма. (~35 сек)");
 }
 
@@ -362,7 +363,7 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
     T(s, t, { x: x + 0.3, y: 3.7, w: 2.35, h: 1.5, fontSize: 13, color: MUTED_D });
   });
   card(s, M, 5.65, W - 2 * M, 1.2, "light", LIME);
-  T(s, [{ text: "Спасибо!  ", options: { bold: true, color: DK, fontSize: 22 } }, { text: "Запуск: python solve.py, около 25 секунд, одинаковый результат. Код и все файлы — в приложении.", options: { color: DK, fontSize: 13 } }],
+  T(s, [{ text: "Спасибо!  ", options: { bold: true, color: DK, fontSize: 22 } }, { text: "Запуск: python solve.py, около 25 секунд, одинаковый результат. Код и все файлы в приложении.", options: { color: DK, fontSize: 13 } }],
     { x: M + 0.4, y: 5.65, w: W - 2 * M - 0.8, h: 1.2, valign: "middle" });
   s.addNotes("Четыре правила, которыми аналитик может пользоваться даже без модели. Код запускается одной командой. Спасибо, готовы ответить на вопросы. (~35 сек)");
 }
@@ -387,18 +388,17 @@ const app = (title) => { const s = slide(false, "П" + ++AN, "Приложени
   const s = pres.addSlide({ masterName: "Dark", sectionTitle: SEC }); s.dark = true;
   T(s, "ПРИЛОЖЕНИЕ", { x: M, y: 2.3, w: 6, h: 0.35, fontSize: 12, bold: true, color: LIME, charSpacing: 2 });
   T(s, "Код и файлы решения", { x: M, y: 2.75, w: 12, h: 1.0, fontSize: 40, bold: true, color: WHITE });
-  T(s, "Как запустить · полные файлы · method.md · образцы categories.csv, forecast.csv, plan.csv · similarity_by_sku.csv · report.md · README · requirements.txt · features.py · solve.py", { x: M, y: 3.95, w: 11.6, h: 0.9, fontSize: 14, color: MUTED_D });
+  T(s, "Как запустить · полные файлы на Google Drive · method.md · образцы categories.csv, forecast.csv, plan.csv · similarity_by_sku.csv · report.md · README · requirements.txt · features.py · solve.py", { x: M, y: 3.95, w: 11.6, h: 0.9, fontSize: 14, color: MUTED_D });
 }
 {
   const s = app("Как запустить и где полные файлы");
   T(s, [{ text: "ЗАПУСК, ОКОЛО 25 СЕКУНД", options: { bold: true, color: LIME_D, fontSize: 11, breakLine: true } },
-    { text: "1. Python 3.13\n2. pip install -r requirements.txt\n3. python solve.py\nПапка data лежит рядом с solve.py. LightGBM: seed фиксирован, deterministic=True, num_threads=2 — два запуска дают одинаковые файлы.", options: { fontSize: 13, color: INK } }],
+    { text: "1. Python 3.13\n2. pip install -r requirements.txt\n3. python solve.py\nПапка data лежит рядом с solve.py. LightGBM: seed фиксирован, deterministic=True, num_threads=2, два запуска дают одинаковые файлы.", options: { fontSize: 13, color: INK } }],
     { x: M, y: 1.95, w: 5.8, h: 2.6 });
   T(s, [{ text: "РЕЗУЛЬТАТ: ПАПКА SUBMISSION/", options: { bold: true, color: LIME_D, fontSize: 11, breakLine: true } },
-    { text: "categories.csv — 120 000 строк, группы A–F и KA\nforecast.csv — 4 000 пар из test_pairs\nplan.csv — 47 050 строк: current, new (до 15 на ТП), do_not_sell, причина\nmethod.md — описание метода\nreport.md — все цифры для защиты\nsimilarity_by_sku.csv — где «похожие точки» работают", options: { fontSize: 13, color: INK } }],
+    { text: "categories.csv: 120 000 строк, группы A-F и KA\nforecast.csv: 4 000 пар из test_pairs\nplan.csv: 47 050 строк: current, new (до 15 на ТП), do_not_sell, причина\nmethod.md: описание метода\nreport.md: все цифры для защиты\nsimilarity_by_sku.csv: где «похожие точки» работают", options: { fontSize: 13, color: INK } }],
     { x: 6.78, y: 1.95, w: 5.95, h: 2.6 });
-  T(s, [{ text: "ПОЛНЫЕ ФАЙЛЫ — GOOGLE DRIVE", options: { bold: true, color: LIME_D, fontSize: 11, breakLine: true } }, { text: LINK, options: { bold: true, color: INK, fontSize: 15, hyperlink: { url: LINK } } }], { x: M, y: 4.85, w: 12.1, h: 0.75 });
-  T(s, [{ text: "КОД, ФАЙЛЫ И ПРЕЗЕНТАЦИЯ — GITHUB", options: { bold: true, color: LIME_D, fontSize: 11, breakLine: true } }, { text: GH, options: { bold: true, color: INK, fontSize: 15, hyperlink: { url: "https://" + GH } } }], { x: M, y: 5.8, w: 12.1, h: 0.75 });
+  T(s, [{ text: "ПОЛНЫЕ ФАЙЛЫ: GOOGLE DRIVE", options: { bold: true, color: LIME_D, fontSize: 11, breakLine: true } }, { text: LINK, options: { bold: true, color: INK, fontSize: 15, hyperlink: { url: LINK } } }], { x: M, y: 4.85, w: 12.1, h: 0.75 });
 }
 D.method.forEach((paras, i) => {
   const s = app(`method.md (${i + 1}/${D.method.length})`);
@@ -415,7 +415,7 @@ Object.entries(D.csv).forEach(([k, v]) => {
   if (k === "categories") st = "Распределение: " + Object.entries(v.stats).map(([a, b]) => `${a}: ${b.toLocaleString("ru-RU")}`).join(", ");
   if (k === "forecast") st = `Прогноз, шт/мес: медиана ${v.stats["50%"]}, среднее ${v.stats.mean}, минимум ${v.stats.min}, максимум ${v.stats.max}`;
   if (k === "plan") st = "Итого: " + v.stats.map((r) => `${r[0]}: ${r[1].toLocaleString("ru-RU")} строк, ${Math.round(r[2] / 1e6)} млн ₸`).join("; ");
-  T(s, st + ". Полный файл — по ссылке на Google Drive.", { x: M, y: 6.6, w: W - 2 * M, h: 0.45, fontSize: 10.5, color: MUTED });
+  T(s, st + ". Полный файл по ссылке на Google Drive.", { x: M, y: 6.6, w: W - 2 * M, h: 0.45, fontSize: 10.5, color: MUTED });
 });
 {
   const sim = fs.readFileSync(SUB + "similarity_by_sku.csv", "utf8").trim().split("\n").map((l) => { const r = []; let q = false, c = ""; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { r.push(c); c = ""; } else c += ch; } r.push(c); return r; });
