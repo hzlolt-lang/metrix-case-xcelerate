@@ -19,7 +19,7 @@ const W = 13.333, M = 0.6;
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE";
   pres.title = "Куда поставить товар и сколько он продаст. Кейс metrix";
-  pres.author = "Команда [название]"; pres.company = "XCELERATE 2026"; pres.subject = "Решение кейса metrix";
+  pres.author = "Команда compassion"; pres.company = "XCELERATE 2026"; pres.subject = "Решение кейса metrix";
   pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
   const C = pres.SchemeColor;
 

@@ -13,7 +13,7 @@ module.exports = function (ctx) {
     g = grp();
     s.addShape(pres.shapes.LINE, { x: M, y: 4.85, w: 0.6, h: 0, line: { color: AMBER, width: 2.5 }, objectName: nm(g) });
     T(s, "Прогноз продаж для новых постановок, категории точек и план на месяц для каждого торгового представителя", { x: M, y: 5.0, w: 5.8, h: 0.8, fontSize: 12, color: "9FB4DE", valign: "top", objectName: nm(g) });
-    T(s, "Команда [название]  ·  [имена участников]  ·  12–13 декабря 2026", { x: M, y: 6.6, w: 7, h: 0.35, fontSize: 11, color: "8FA8D8" });
+    T(s, "Команда compassion  ·  12–13 декабря 2026", { x: M, y: 6.6, w: 7, h: 0.35, fontSize: 11, color: "8FA8D8" });
     g = grp();
     box(s, 7.35, 1.2, 5.4, 2.95, { fill: "FFFFFF", tr: 90, line: "4C7BE0", r: 0.18, so: 0.25, name: nm(g) });
     T(s, "Ошибка прогноза", { x: 7.7, y: 1.45, w: 3, h: 0.35, fontSize: 13, color: "C7D7F5", objectName: nm(g) });
@@ -45,7 +45,7 @@ module.exports = function (ctx) {
     box(s, 11.0, 4.35, 1.75, 1.3, { fill: "FFFFFF", tr: 90, line: "4C7BE0", r: 0.16, so: 0.2, name: nm(g) });
     T(s, "450", { x: 11.0, y: 4.45, w: 1.75, h: 0.5, fontSize: 20, bold: true, color: C.background1, align: "center", objectName: nm(g) });
     T(s, "постановок", { x: 11.0, y: 4.95, w: 1.75, h: 0.35, fontSize: 9.5, color: "C7D7F5", align: "center", objectName: nm(g) });
-    s.addNotes("Здравствуйте, мы команда [название]. Наш кейс от metrix: какой товар в какую точку везти, сколько он там продаст и куда возить не стоит. Справа главные цифры, к ним вернёмся в конце. (~30 сек)");
+    s.addNotes("Здравствуйте, мы команда compassion. Наш кейс от metrix: какой товар в какую точку везти, сколько он там продаст и куда возить не стоит. Справа главные цифры, к ним вернёмся в конце. (~30 сек)");
   };
 
   // ---------- 2 ----------
