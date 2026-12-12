@@ -369,11 +369,12 @@ if (FINAL) { REAL = pres; pres = mkPres(); pres.addSection({ title: SEC }); cons
 }
 
 if (FINAL) {
+  const SPEECH = fs.existsSync(__dirname + "/notes_speech.json") ? JSON.parse(fs.readFileSync(__dirname + "/notes_speech.json", "utf8")) : [];
   pres = REAL;
   NOTES.forEach((n, i) => {
     const s = pres.addSlide({ masterName: "Plain", sectionTitle: SEC });
     s.addImage({ path: `${__dirname}/img/s${String(i + 1).padStart(2, "0")}.png`, x: 0, y: 0, w: W, h: 7.5, altText: TITLES[i] });
-    s.addNotes(n);
+    s.addNotes(SPEECH[i] || n);
   });
 } else {
   await pres.writeFile({ fileName: __dirname + "/metrix_main.pptx" }); console.log("main ok"); return;
