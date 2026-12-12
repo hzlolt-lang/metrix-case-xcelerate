@@ -6,12 +6,14 @@ const SUB = "/home/claude/case/xcelerate-metrix-case/submission/";
 const LINK = "https://drive.google.com/file/d/1i9NMlxyeDZavUf76CMTvFZ9DaT2dSMrP/view";
 const GH = "github.com/hzlolt-lang/metrix-case-xcelerate";
 
-const F = "Montserrat";
+const F = "Arial";
 const DK = "0E2A22", DK2 = "15382E", DKL = "2D5A4C", CREAM = "F4F1EA", WHITE = "FFFFFF", LINE = "E3DED3";
 const INK = "0E2A22", MUTED = "6B7C74", MUTED_D = "A9BDB4", LIME = "D4F542", LIME_D = "6E8A00";
 const CORAL = "F26B5B", BLUE = "2F5DA8", TEAL = "23A68F", ORANGE = "F5A23B";
 const W = 13.333, M = 0.6;
 
+(async () => {
+const IC = await require("./assets3.js")();
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.title = "Куда поставить товар и сколько он продаст. Кейс metrix";
@@ -34,7 +36,8 @@ function slide(dark, n, label, title, sub) {
 // карточка: kind = "light" | "dark" | "ghost" (тёмная на тёмном)
 function card(s, x, y, w, h, kind = "light", fill) {
   const o = { light: { fill: WHITE, line: LINE }, dark: { fill: DK, line: DK }, ghost: { fill: DK2, line: DKL } }[kind];
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.16, fill: { color: fill || o.fill }, line: { color: fill || o.line, width: 0.75 } });
+  const ln = fill || o.line, fl = fill || o.fill;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.16, fill: { color: fl }, line: ln === fl ? { type: "none" } : { color: ln, width: 0.75 } });
 }
 // нижняя полоса-пояснение
 function note(s, lead, body) {
@@ -167,15 +170,15 @@ pres.addSection({ title: SEC });
   const cw = 1.9, gap = 0.135;
   st.forEach(([n, h, t], i) => {
     const x = M + i * (cw + gap), hi = i === 3;
-    card(s, x, 2.35, cw, 2.75, hi ? "dark" : "light");
-    T(s, n, { x: x + 0.25, y: 2.6, w: 1, h: 0.3, fontSize: 11, bold: true, color: hi ? LIME : LIME_D });
-    T(s, h, { x: x + 0.25, y: 3.15, w: cw - 0.4, h: 0.35, fontSize: 13, bold: true, color: hi ? WHITE : INK });
-    T(s, t, { x: x + 0.25, y: 3.6, w: cw - 0.45, h: 1.3, fontSize: 11, color: hi ? MUTED_D : MUTED });
-    if (i < 5) T(s, "›", { x: x + cw - 0.03, y: 3.5, w: gap + 0.06, h: 0.4, fontSize: 16, bold: true, color: MUTED, align: "center" });
+    card(s, x, 2.3, cw, 2.45, hi ? "dark" : "light");
+    T(s, n, { x: x + 0.25, y: 2.5, w: 1, h: 0.3, fontSize: 11, bold: true, color: hi ? LIME : LIME_D });
+    T(s, h, { x: x + 0.25, y: 2.95, w: cw - 0.4, h: 0.35, fontSize: 13.5, bold: true, color: hi ? WHITE : INK });
+    T(s, t, { x: x + 0.25, y: 3.4, w: cw - 0.45, h: 1.25, fontSize: 12, color: hi ? MUTED_D : MUTED });
+    if (i < 5) T(s, "›", { x: x + cw - 0.03, y: 3.3, w: gap + 0.06, h: 0.4, fontSize: 16, bold: true, color: MUTED, align: "center" });
   });
-  card(s, M, 5.35, W - 2 * M, 0.95);
+  card(s, M, 5.0, W - 2 * M, 1.2);
   T(s, [{ text: "ЧЕСТНАЯ ПРОВЕРКА  ", options: { bold: true, color: LIME_D } }, { text: "2 000 пар с известным ответом делим на 5 частей по точкам. Учим на четырёх, проверяем на пятой. Сети считаем отдельно: примеров мало, модель их занижала.", options: { color: INK } }],
-    { x: M + 0.35, y: 5.35, w: W - 2 * M - 0.7, h: 0.95, fontSize: 12.5, valign: "middle" });
+    { x: M + 0.35, y: 5.0, w: W - 2 * M - 0.7, h: 1.2, fontSize: 13.5, valign: "middle" });
   note(s, "Почему LightGBM:", "хорошо работает с таблицами и даёт одинаковый результат. CatBoost и другие варианты точнее не стали.");
   s.addNotes("Решение — шесть шагов: данные, чистка, что мы знаем о паре, модель, проверка и план. Модель LightGBM — это много простых правил «если… то…». Проверяли честно: на точках, которых модель не видела. (~35 сек)");
 }
@@ -186,8 +189,8 @@ pres.addSection({ title: SEC });
   card(s, M, 1.95, 4.1, 4.4, "ghost");
   T(s, "ВСЕ 2 000 ПАР", { x: M + 0.35, y: 2.2, w: 3.4, h: 0.3, fontSize: 10, bold: true, color: MUTED_D, charSpacing: 1 });
   T(s, "1,60", { x: M + 0.35, y: 2.55, w: 3.4, h: 1.25, fontSize: 80, bold: true, color: LIME });
-  T(s, [{ text: "у базового решения  ", options: { color: MUTED_D } }, { text: "2,56", options: { color: CORAL, bold: true, strike: "sngStrike" } }], { x: M + 0.35, y: 3.85, w: 3.4, h: 0.35, fontSize: 13 });
-  [["1,66", "новые точки"], ["1,88", "простое правило без модели"]].forEach(([n, t], i) => {
+  T(s, [{ text: "у базового решения  ", options: { color: MUTED_D } }, { text: "2,56", options: { color: CORAL, bold: true, strike: "sngStrike" } }], { x: M + 0.35, y: 3.98, w: 3.4, h: 0.35, fontSize: 13 });
+  [["1,66", "новые точки, мало истории"], ["1,88", "простое правило без модели"]].forEach(([n, t], i) => {
     const y = 4.45 + i * 0.85;
     T(s, n, { x: M + 0.35, y, w: 1.2, h: 0.6, fontSize: 22, bold: true, color: WHITE, valign: "middle" });
     T(s, t, { x: M + 1.55, y, w: 2.3, h: 0.6, fontSize: 11.5, color: MUTED_D, valign: "middle" });
@@ -211,11 +214,11 @@ pres.addSection({ title: SEC });
 // ===== 7. Похожие точки =====
 {
   const s = slide(false, "07", "Проверка идеи кейса", "Похожие товары помогают, магазины — нет");
-  [["✕", "ПОХОЖИЕ МАГАЗИНЫ", "помогли только для 4 товаров из 40, для 19 стало хуже", CORAL, "dark"], ["✓", "ПОХОЖИЕ ТОВАРЫ", "если точка берёт один энергетик, возьмёт и второй: 1,65 → 1,60", TEAL, "light"]].forEach(([ic, h, t, c, k], i) => {
+  [["✕", "ПОХОЖИЕ МАГАЗИНЫ", "помогли только для 4 товаров из 40, для 19 стало хуже", CORAL, "dark"], ["✓", "ПОХОЖИЕ ТОВАРЫ", "точка, которая берёт один энергетик, возьмёт и второй. Ошибка 1,65\u00a0→\u00a01,60", TEAL, "light"]].forEach(([ic, h, t, c, k], i) => {
     const x = M + i * 6.12;
     card(s, x, 1.9, 6.0, 1.25, k);
     s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 2.27, w: 0.5, h: 0.5, fill: { color: c }, line: { color: c } });
-    T(s, ic, { x: x + 0.3, y: 2.27, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: WHITE, align: "center", valign: "middle" });
+    s.addImage({ data: IC[ic === "✕" ? "FaXmark" : "FaCheck"], x: x + 0.42, y: 2.39, w: 0.26, h: 0.26 });
     T(s, h, { x: x + 1.0, y: 2.1, w: 4.8, h: 0.3, fontSize: 10.5, bold: true, color: c, charSpacing: 1 });
     T(s, t, { x: x + 1.0, y: 2.42, w: 4.8, h: 0.6, fontSize: 12.5, color: k === "dark" ? WHITE : INK });
   });
@@ -326,10 +329,10 @@ pres.addSection({ title: SEC });
     ["18", "пар для проверки сетей", "Правило для сетей проверено на малой выборке, а в плане сетей много.", ORANGE, "light"],
     ["≈ 20", "проверок идей", "Идеи выбирали на тех же 2 000 парах, поэтому на новых данных ошибка может быть чуть выше 1,60.", BLUE, "light"]].forEach(([n, h, t, c, k], i) => {
     const x = M + i * 4.1, dk = k === "dark";
-    card(s, x, 2.3, 3.93, 3.4, k);
-    T(s, n, { x: x + 0.35, y: 2.5, w: 3.2, h: 1.0, fontSize: 48, bold: true, color: dk ? LIME : c });
-    T(s, h, { x: x + 0.35, y: 3.6, w: 3.3, h: 0.35, fontSize: 15, bold: true, color: dk ? WHITE : INK });
-    T(s, t, { x: x + 0.35, y: 4.05, w: 3.25, h: 1.5, fontSize: 12, color: dk ? MUTED_D : MUTED });
+    card(s, x, 2.3, 3.93, 4.0, k);
+    T(s, n, { x: x + 0.35, y: 2.6, w: 3.2, h: 1.1, fontSize: 54, bold: true, color: dk ? LIME : c });
+    T(s, h, { x: x + 0.35, y: 3.85, w: 3.3, h: 0.4, fontSize: 16, bold: true, color: dk ? WHITE : INK });
+    T(s, t, { x: x + 0.35, y: 4.4, w: 3.25, h: 1.7, fontSize: 13, color: dk ? MUTED_D : MUTED });
   });
   note(s, "Остальная ошибка:", "во многом случайна: точки заказывают партиями раз в 1–3 недели. Из 14 идей заметно помогли две.");
   s.addNotes("Слабые места называем сами: корма, сети на малой выборке и то, что идеи выбирали на тех же данных. С адресами точек и данными о районе улучшили бы корма. (~35 сек)");
@@ -341,14 +344,14 @@ pres.addSection({ title: SEC });
   [["01", "Делить точки", "6 групп по каждому товару, сети отдельно. Пересчитывать раз в месяц."], ["02", "Поправка", "Продажи там, где товар уже стоит, делить на 2,2."],
     ["03", "Новые точки", "Опираться на тип, площадь и район, пока нет 3 месяцев истории."], ["04", "Не возить", "Нет заказа дольше трёх обычных интервалов, минимум 6 недель."]].forEach(([n, h, t], i) => {
     const x = M + i * 3.07;
-    card(s, x, 1.95, 2.9, 3.0, "ghost");
-    T(s, n, { x: x + 0.3, y: 2.2, w: 1.5, h: 0.6, fontSize: 30, bold: true, color: LIME });
-    T(s, h, { x: x + 0.3, y: 3.0, w: 2.4, h: 0.4, fontSize: 16, bold: true, color: WHITE });
-    T(s, t, { x: x + 0.3, y: 3.5, w: 2.35, h: 1.3, fontSize: 12, color: MUTED_D });
+    card(s, x, 2.0, 2.9, 3.35, "ghost");
+    T(s, n, { x: x + 0.3, y: 2.3, w: 1.5, h: 0.6, fontSize: 32, bold: true, color: LIME });
+    T(s, h, { x: x + 0.3, y: 3.15, w: 2.4, h: 0.4, fontSize: 17, bold: true, color: WHITE });
+    T(s, t, { x: x + 0.3, y: 3.7, w: 2.35, h: 1.5, fontSize: 13, color: MUTED_D });
   });
-  card(s, M, 5.2, W - 2 * M, 1.05, "light", LIME);
+  card(s, M, 5.65, W - 2 * M, 1.2, "light", LIME);
   T(s, [{ text: "Спасибо!  ", options: { bold: true, color: DK, fontSize: 22 } }, { text: "Запуск: python solve.py, около 25 секунд, одинаковый результат. Код и все файлы — в приложении.", options: { color: DK, fontSize: 13 } }],
-    { x: M + 0.4, y: 5.2, w: W - 2 * M - 0.8, h: 1.05, valign: "middle" });
+    { x: M + 0.4, y: 5.65, w: W - 2 * M - 0.8, h: 1.2, valign: "middle" });
   s.addNotes("Четыре правила, которыми аналитик может пользоваться даже без модели. Код запускается одной командой. Спасибо, готовы ответить на вопросы. (~35 сек)");
 }
 
@@ -418,4 +421,5 @@ const codeSlide = (title, lines) => {
 }
 Object.entries(D.code).forEach(([f, parts]) => parts.forEach((lines, i) => codeSlide(parts.length > 1 ? `${f} (${i + 1}/${parts.length})` : f, lines)));
 
-pres.writeFile({ fileName: __dirname + "/metrix_v7.pptx" }).then(() => console.log("ok"));
+await pres.writeFile({ fileName: __dirname + "/metrix_v7.pptx" }); console.log("ok");
+})();
