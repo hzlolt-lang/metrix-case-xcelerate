@@ -5,6 +5,7 @@
 ## Что где лежит
 
 - `SHPARGALKA.md` — шпаргалка к защите: запуск, текст по слайдам, термины, вопросы жюри с ответами.
+- `presentation/Metrix case - compassion - prostaya.pptx` — простая версия: основа для дизайна, на каждом слайде ответы на вопросы жюри.
 - `presentation/Metrix case - komanda.pptx` — итоговая презентация (защита + приложение с кодом и файлами).
 - `presentation/src/` — скрипты, которыми собирается презентация (Node.js + pptxgenjs).
 - `solution/` — код решения: `features.py`, `solve.py`, `requirements.txt`, README с запуском.
