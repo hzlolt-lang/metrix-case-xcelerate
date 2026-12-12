@@ -205,6 +205,28 @@ const W = 13.333, M = 0.6;
     if (k === "plan") st = "Итого: " + v.stats.map(r => `${r[0]}: ${r[1].toLocaleString("ru-RU")} строк, ${Math.round(r[2] / 1e6)} млн ₸`).join("; ");
     T(s, st + ". Полный файл по ссылке на слайде «Полные файлы ответа».", { x: M, y: 6.45, w: W - 2 * M, h: 0.5, fontSize: 11, color: X.dk2 });
   });
+  // similarity_by_sku.csv — полностью, 2 слайда
+  {
+    const sim = fs.readFileSync("/home/claude/case/xcelerate-metrix-case/submission/similarity_by_sku.csv", "utf8").trim().split("\n").map((l) => { const r = []; let q = false, c = ""; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { r.push(c); c = ""; } else c += ch; } r.push(c); return r; });
+    const [hd, ...rows] = sim;
+    [rows.slice(0, 20), rows.slice(20)].forEach((part, i) => {
+      const s = pres.addSlide({ masterName: "Code", sectionTitle: APP });
+      s.addText(`similarity_by_sku.csv (${i + 1}/2): где «похожие точки» помогают, ошибка в разах`, { placeholder: "title" });
+      const head = hd.map((c) => ({ text: c, options: { bold: true, color: C.background1, fill: { color: NAVY } } }));
+      s.addTable([head, ...part.map((r) => r.map((c) => ({ text: c, options: { color: C.text1 } })))], { x: M, y: 0.95, w: W - 2 * M, colW: [0.8, 3.9, 2.2, 1.4, 1.4, 1.4, 1.03], fontSize: 10, fontFace: "Courier New", border: { type: "solid", pt: 0.5, color: X.accent6 }, rowH: 0.28 });
+    });
+  }
+  // report.md — полностью, по 34 строки на слайд
+  {
+    const rep = fs.readFileSync("/home/claude/case/xcelerate-metrix-case/submission/report.md", "utf8").replace(/\n+$/, "").split("\n");
+    const n = Math.ceil(rep.length / 34);
+    for (let i = 0; i < n; i++) {
+      const s = pres.addSlide({ masterName: "Code", sectionTitle: APP });
+      s.addText(`report.md (${i + 1}/${n})`, { placeholder: "title" });
+      s.addShape(pres.shapes.RECTANGLE, { x: M - 0.1, y: 0.9, w: W - 2 * M + 0.2, h: 6.1, fill: { color: "F5F8FF" }, line: { type: "none" } });
+      s.addText(rep.slice(i * 34, i * 34 + 34).join("\n") || " ", { x: M, y: 0.95, w: W - 2 * M, h: 6.0, fontSize: 9.5, fontFace: "Courier New", color: C.text1, valign: "top", margin: 0, isTextBox: true });
+    }
+  }
   Object.entries(D.code).forEach(([f, parts]) => parts.forEach((lines, i) => {
     const s = pres.addSlide({ masterName: "Code", sectionTitle: APP });
     s.addText(parts.length > 1 ? `${f} (${i + 1}/${parts.length})` : f, { placeholder: "title" });
