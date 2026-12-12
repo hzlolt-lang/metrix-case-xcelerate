@@ -1,5 +1,5 @@
 import zipfile,io,re,shutil
-src='metrix_case_presentation.pptx'; dst='/tmp/out.pptx'; T='Команда compassion'.encode()
+import sys; src=sys.argv[1] if len(sys.argv)>1 else 'metrix_case_presentation.pptx'; dst='/tmp/out.pptx'; T='Команда compassion'.encode()
 def fx(b):
     zi=zipfile.ZipFile(io.BytesIO(b)); o=io.BytesIO(); zo=zipfile.ZipFile(o,'w',zipfile.ZIP_DEFLATED)
     for it in zi.infolist():
