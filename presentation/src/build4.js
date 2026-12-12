@@ -114,7 +114,7 @@ const W = 13.333, M = 0.6;
     const s = appSlide("Полные файлы ответа");
     box(s, M, 1.45, W - 2 * M, 2.6);
     T(s, [{ text: "Google Drive: ", options: { bold: true, color: C.accent1 } }, { text: LINK || "[ссылка на архив с полными файлами]", options: { bold: true, color: C.text1 } }], { x: M + 0.35, y: 1.75, w: 11.4, h: 0.6, fontSize: 18 });
-    T(s, "В архиве три полных файла: categories.csv (120 000 строк), forecast.csv (4 000 строк), plan.csv (47 050 строк). Дальше показаны их образцы и итоговые цифры.", { x: M + 0.35, y: 2.5, w: 11.4, h: 1.2, fontSize: 14, color: X.dk2, valign: "top" });
+    T(s, "В архиве три полных файла: categories.csv (120 000 строк), forecast.csv (4 000 строк), plan.csv (47 050 строк). Дальше показаны их образцы и итоговые цифры.\n\nКод, файлы ответа и эта презентация также лежат на GitHub: github.com/hzlolt-lang/metrix-case-xcelerate", { x: M + 0.35, y: 2.5, w: 11.4, h: 1.2, fontSize: 14, color: X.dk2, valign: "top" });
   }
   D.method.forEach((paras, i) => {
     const s = pres.addSlide({ masterName: "Code", sectionTitle: APP });
