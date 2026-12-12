@@ -1,0 +1,7 @@
+data/
+solution/data/
+__pycache__/
+*.pyc
+node_modules/
+presentation/src/assets3/
+*.pdf
