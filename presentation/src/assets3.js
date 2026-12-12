@@ -72,7 +72,7 @@ module.exports = async function () {
   await png(steps, "bg_steps.png", 1920, 1080);
   await png(dark, "bg_dark.png", 1920, 1080);
   const sp = shelfParts(); for (const k of Object.keys(sp)) await png(sp[k], "shelf_" + k + ".png", 700, 900);
-  const want = { FaCopy: 0, FaCalculator: 0, FaFileCircleExclamation: 0, FaRotateLeft: 0, FaStore: 0, FaBan: 0, FaBroom: 0, FaChartLine: 0, FaLayerGroup: 0,
+  const want = { FaTableList: 0, FaCode: 0, FaChartColumn: 0, FaSitemap: 0, FaCopy: 0, FaCalculator: 0, FaFileCircleExclamation: 0, FaRotateLeft: 0, FaStore: 0, FaBan: 0, FaBroom: 0, FaChartLine: 0, FaLayerGroup: 0,
     FaListCheck: 0, FaCircleInfo: 0, FaTruck: 0, FaStoreSlash: 0, FaBoxOpen: 0, FaCheck: 0, FaXmark: 0, FaPaw: 0, FaBuilding: 0, FaFlask: 0, FaUserTie: 0, FaLightbulb: 0 };
   const IC = {};
   for (const n of Object.keys(want)) {
