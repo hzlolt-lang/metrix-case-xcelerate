@@ -3,12 +3,14 @@ import sys; src=sys.argv[1] if len(sys.argv)>1 else 'metrix_case_presentation.pp
 def fx(b):
     zi=zipfile.ZipFile(io.BytesIO(b)); o=io.BytesIO(); zo=zipfile.ZipFile(o,'w',zipfile.ZIP_DEFLATED)
     for it in zi.infolist():
+        if it.is_dir(): continue
         d=zi.read(it.filename)
         if it.filename.startswith('docProps/'): d=d.replace(b'PptxGenJS',T)
         zo.writestr(it,d)
     zo.close(); return o.getvalue()
 zin=zipfile.ZipFile(src); zout=zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED)
 for it in zin.infolist():
+    if it.is_dir(): continue
     d=zin.read(it.filename)
     if it.filename.endswith('.xlsx'): d=fx(d)
     elif it.filename.startswith('docProps/'):
